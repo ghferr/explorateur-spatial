@@ -1,40 +1,77 @@
 # Explorateur spatial
 
-Le Système solaire en 3D, à visiter comme bon vous semble. Gratuit, open source, et sans combinaison à enfiler.
+**Explorateur spatial** est une invitation à voyager librement à travers le Système solaire, la Terre et les confins de l'univers, en 3D et à votre rythme. Gratuit et open source, il a été imaginé pour retrouver l'émerveillement de la découverte spatiale, que l'on soit curieux de sciences, passionné d'astronomie ou que l'on ait simplement envie de montrer les planètes à ses enfants.
 
-![Le Système solaire vu de loin, au-dessus d’une toile creusée sous chaque astre](captures/ensemble.jpg)
+![Saturne et ses anneaux, vus depuis le cockpit du vaisseau](captures/couverture.jpg)
 
-## Ce qu’on y fait
+**[⬇ Télécharger pour Windows](../../releases/latest)** : extraire tout le zip, puis ouvrir `ExplorateurSpatial.exe`. L'application n'est pas signée, Windows peut donc afficher un avertissement. Pour Android et le navigateur, voir [Sous le capot](#sous-le-capot).
 
-Vous choisissez un astre. Vous tournez autour, vous le survolez, ou vous partez en vol libre. Vous pouvez aussi monter à bord d’un vaisseau et regarder défiler le paysage derrière les vitres du cockpit.
+## Ce que vous allez découvrir
 
-Au menu : le Soleil, les planètes, la Lune, les lunes de Jupiter et de Saturne. Faufilez-vous entre les blocs de glace des anneaux de Saturne, traversez la ceinture d’astéroïdes, puis allez voir plus loin : six galaxies et les Piliers de la création.
+### La Terre, de l'espace jusqu'à votre commune
 
-Sur Terre, il fait jour d’un côté, et les villes s’allument de l’autre. Les montagnes sortent du sol. Au-dessus de la France, vous descendez jusqu’à 8 km et les noms des communes apparaissent. Oui, vous allez chercher la vôtre.
+Commencez le voyage juste au-dessus de chez nous. D'un côté, les continents baignent dans la lumière du jour avec leurs chaînes de montagnes en relief ; de l'autre, la nuit révèle le scintillement des grandes villes. Vous pouvez faire varier l'altitude à votre guise, dissiper les nuages ou passer en plein jour permanent pour observer les paysages du monde entier.
 
-Sur la Lune et sur Mars, allez voir où les astronautes d’Apollo et les rovers ont traîné leurs semelles et leurs roues. Leurs grands trajets sont dessinés sur de vraies photos prises d’orbite, les drapeaux sont là, et 81 photos des missions vous attendent.
+![La Terre, moitié au soleil, moitié dans la nuit, avec Jupiter au loin](captures/terre.jpg)
 
-Et prenez du recul : sous chaque astre, une toile se creuse. Ce sont les lignes de gravité.
+En vous approchant de la France, l'image gagne en finesse jusqu'à 8 km d'altitude : les fleuves et les noms des communes apparaissent peu à peu, et une balise facultative permet même de repérer votre position.
 
-| | |
-|---|---|
-| ![La Terre, moitié au soleil, moitié dans la nuit, Jupiter derrière elle](captures/terre.jpg)<br>Le jour, la nuit, et Jupiter qui passe derrière | ![Saturne et ses anneaux](captures/saturne.jpg)<br>Saturne. Les anneaux se traversent |
-| ![L’Europe vue depuis le cockpit vitré du vaisseau](captures/cockpit.jpg)<br>La place du pilote est libre | ![Le site d’Apollo 17 sur la Lune](captures/apollo.jpg)<br>Apollo 17 : des gens sont passés par là |
-| ![Le centre de la France survolé, avec le nom des communes](captures/france.jpg)<br>On descend, et les communes apparaissent | ![La Voie lactée](captures/galaxie.jpg)<br>La Voie lactée. Vous habitez dedans |
+![Le centre de la France survolé, avec le nom des communes](captures/france.jpg)
 
-## Où l’essayer
+### Sur les traces des missions lunaires et martiennes
 
-Sur un PC Windows, à la souris, au clavier ou à la manette. Sur Android aussi. Glissez le téléphone dans un casque en carton (type Cardboard) et vous voilà en réalité virtuelle ; une télécommande Bluetooth ou une manette rend service. Avec une tablette, l’un pilote pendant que l’autre regarde dans le casque.
+Prenez ensuite la direction de la Lune et de Mars pour marcher dans les pas de l'exploration spatiale. Quinze sites historiques vous attendent, des alunissages d'Apollo 11 à 17 jusqu'aux rovers et sondes martiennes. En descendant au-dessus de ces régions, les véritables trajets parcourus par les astronautes et les robots se dessinent sur des images orbitales haute définition. Les drapeaux marquent les lieux emblématiques et une galerie intégrée rassemble 81 véritables photos d'archives, à ouvrir directement en cours de vol.
 
-Pour Windows, tout est prêt : [téléchargez le zip](../../releases/latest), extrayez tout, ouvrez `ExplorateurSpatial.exe`. Windows peut vous prévenir que l’application n’est pas signée. Gardez Internet la première fois : les images fines se téléchargent à mesure que vous approchez, puis restent sur l’ordinateur.
+| ![Le site d'Apollo 17, son drapeau et les trajets des astronautes](captures/apollo.jpg) | ![Le trajet de Curiosity au pied du mont Sharp](captures/curiosity.jpg) |
+|:---:|:---:|
+| Apollo 17, sur la Lune | Curiosity, au pied du mont Sharp, sur Mars |
 
-Pour Android, il faut pour l’instant construire l’application vous-même.
+### Les géantes, les anneaux et la danse de la gravité
 
-## Le vrai et l’arrangé
+Plus loin, le Système solaire déploie toute sa variété : le Soleil animé par ses éruptions solaires, Mercure et Vénus, puis Jupiter et Saturne entourées de leurs lunes en orbite et habillées de couches nuageuses en mouvement. Rien ne vous empêche de plonger au cœur des anneaux de Saturne pour slalomer entre les blocs de glace, ou de traverser la ceinture d'astéroïdes.
 
-Sont vrais : les tailles relatives des planètes, les cartes de leur surface, les durées de leurs années les unes par rapport aux autres.
+| ![Jupiter, avec Ganymède et Europe](captures/jupiter.jpg) | ![Saturne, ses anneaux et ses lunes](captures/saturne.jpg) |
+|:---:|:---:|
+| Jupiter, Ganymède et Europe | Saturne et ses lunes |
 
-Sont arrangés : les distances, très raccourcies, sinon vous y seriez encore. Le Soleil, réduit cinq fois. Les reliefs, exagérés. Les drapeaux, très agrandis. Les galaxies, reconstituées par calcul. Les creux de la gravité, dessinés pour l’œil.
+En prenant du recul, une fine toile de gravité se révèle sous le Soleil et chaque planète, illustrant visuellement la manière dont leur masse déforme l'espace et guide la ronde des orbites — dont vous pouvez d'ailleurs accélérer le rythme pour observer le ballet céleste.
+
+![Le Système solaire vu de loin, au-dessus de la toile de gravité](captures/ensemble.jpg)
+
+### Cap sur l'espace profond
+
+Lorsque le Système solaire ne suffit plus, basculez vers l'univers lointain pour admirer six grandes galaxies reconstituées en 3D — dont notre propre Voie lactée — et vous offrir une parenthèse plus contemplative en naviguant au milieu des nuages lumineux des Piliers de la création.
+
+| ![La Voie lactée reconstituée en 3D](captures/galaxie.jpg) | ![Au milieu des Piliers de la création](captures/piliers.jpg) |
+|:---:|:---:|
+| La Voie lactée | Les Piliers de la création |
+
+## Plusieurs façons de voyager
+
+L'explorateur s'adapte à votre envie du moment :
+
+* **En observation ou en survol** : tournez tranquillement autour d'un astre, choisissez une altitude précise ou laissez-vous porter au ras des reliefs.
+* **En vol libre** : prenez les commandes de votre trajectoire pour voyager d'une planète à l'autre par vous-même, avec la possibilité d'être capturé en orbite à l'approche d'un astre ou de repartir librement.
+* **Dans le cockpit d'un vaisseau** : installez-vous à bord d'une cabine panoramique vitrée à 360°, entourée de consoles de bord fonctionnelles, avec le ronronnement des moteurs pour accompagner vos accélérations.
+
+![L'Europe vue depuis le cockpit vitré du vaisseau](captures/cockpit.jpg)
+
+## Seul, en famille, sur grand écran ou en VR
+
+Explorateur spatial a été pensé pour être accessible à tous, y compris aux enfants, quel que soit l'équipement dont vous disposez :
+
+* **Sur PC ou branché sur une TV** : parfait pour transformer le salon en planétarium. L'application Windows fonctionne de façon autonome (sans installation complexe) et se pilote à la souris, au clavier ou avec une simple manette de jeu.
+* **Sur tablette ou smartphone** : naviguez du bout des doigts grâce à l'application Android ou directement depuis le navigateur (y compris sur iPhone), avec une interface tactile intuitive.
+* **En réalité virtuelle accessible** : il suffit de glisser un smartphone dans un simple casque en carton (type Google Cardboard) pour profiter d'une immersion complète à 360°, guidée au regard, au bouton du casque ou à la télécommande Bluetooth.
+* **Le mode duo « Tablette + Casque VR »** : c'est l'un des modes les plus conviviaux, particulièrement adapté aux enfants ou pour faire découvrir l'espace à ses proches. Connectés ensemble (en Wi-Fi ou via le partage de connexion du téléphone, sans consommer de données mobiles), la tablette devient le poste de pilotage pendant que le casque suit le voyage en temps réel. L'un choisit les destinations, les altitudes et dirige le vaisseau sur la tablette ; l'autre profite librement du spectacle autour de lui dans le casque, sans avoir à se soucier d'un seul bouton.
+
+![Ce que montre le téléphone dans le casque : une image pour chaque œil](captures/casque.jpg)
+
+## Entre rigueur scientifique et plaisir des yeux
+
+Pour rendre le voyage à la fois instructif et agréable, l'application s'appuie sur de véritables données (images satellites de la NASA, de l'USGS et de l'IGN, relevés altimétriques de la Terre et de Mars, proportions relatives des planètes et rythmes orbitaux), tout en assumant quelques libertés visuelles indispensables : les distances sont raccourcies pour ne pas mettre des années à rejoindre Saturne, le Soleil est réduit pour ne pas écraser la scène, et les reliefs sont accentués afin de mieux révéler les montagnes et les cratères.
+
+Enfin, pour rester légère au téléchargement, l'application embarque des cartes de base et télécharge automatiquement les images haute définition à la demande, au fil de vos explorations. Tout ce que vous visitez reste ensuite en mémoire sur votre appareil, vous permettant de repartir en voyage même hors ligne.
 
 ## Sous le capot
 
@@ -184,8 +221,8 @@ support y remet la vue droit devant. Si la liaison se coupe, le casque reprend l
 - Inventé : astéroïdes (forme, nombre, densité ; Cérès emprunte la carte de Mercure), grains des anneaux, piliers de la création.
 - Adapté : distances comprimées, Soleil réduit 5 fois, rotations accélérées, atmosphères épaissies 2 à 3 fois.
 - Imagé : les lignes de gravité (creux et largeurs choisis pour l'œil ; la profondeur dit la force de la gravité, pas une direction de l'espace). ⚙ → Affichage pour les masquer.
-- Exagéré : relief de la Terre et de Mars, tiré de vraies altitudes ; grandes villes photographiées vers 2000.
-- Suggéré : relief de la Lune et de Mercure, tiré de la luminosité des cartes et non d'une altimétrie.
+- Exagéré : relief de la Terre, de la Lune et de Mars, tiré de vraies altitudes ; grandes villes photographiées vers 2000.
+- Suggéré : relief de Mercure, tiré de la luminosité des cartes et non d'une altimétrie.
 - Imaginé en survol, sous la définition des cartes : grain du sol, dentelure des côtes, petits cratères de la Lune et de Mercure.
 - Embelli : Jupiter et Saturne (contraste, filaments fins, vents accélérés).
 - Simplifié : onze lunes de Jupiter et de Saturne, dessinées, grossies et rapprochées ; ordre et rythmes relatifs respectés.

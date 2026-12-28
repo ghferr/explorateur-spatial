@@ -1,0 +1,1707 @@
+{
+ "version": 1,
+ "sources": [
+  "Modules, stations : trek.nasa.gov (Apollo*_waypoints, *_waypoints de Mars)",
+  "Apollo 17 : Haase et al. 2019, doi 10.1029/2018EA000408 ; arrêts de la Jeep lus sur la figure 6-3 du Preliminary Science Report ; décalés de +0,0002 N et +0,0006 E pour la photo d'orbite",
+  "Drapeaux : distance et direction depuis le module, lues sur les cartes de l'Apollo Lunar Surface Journal (11, 12, 15, 16) ; Haase 2019 (17) ; Apollo 14 : direction seule connue, 10 m supposés. Troisième valeur : 1 debout, 0 tombé (LROC 2012)",
+  "Photos, domaine public : Apollo et PIA26680 sur images-assets.nasa.gov, le reste sur assets.science.nasa.gov (Photojournal du JPL) ; adresses dans site/js/fabrique.js"
+ ],
+ "sites": [
+  {
+   "id": "a11",
+   "nom": "Apollo 11",
+   "astre": "lune",
+   "lat": 0.67333,
+   "lon": 23.47334,
+   "image": [
+    "LRO_NAC_Apollo11_Mosaic_p",
+    15
+   ],
+   "vues": [
+    [
+     0.6733,
+     23.478,
+     0.022
+    ],
+    [
+     0.6733,
+     23.474,
+     0.007
+    ],
+    [
+     0.67333,
+     23.47334,
+     0.0032
+    ],
+    [
+     0.6698,
+     23.4912,
+     0.008
+    ]
+   ],
+   "releve": "Une seule sortie, 2 h 31, à 60 m au plus du module : aucun tracé publié.",
+   "drapeau": [
+    0.67355,
+    23.47309,
+    0
+   ],
+   "etapes": [
+    [
+     "Module Eagle",
+     0.67333,
+     23.47334
+    ],
+    [
+     "Sismomètre",
+     0.67238,
+     23.47334
+    ],
+    [
+     "Réflecteur laser",
+     0.67256,
+     23.47338
+    ],
+    [
+     "Petit cratère Ouest",
+     0.67345,
+     23.47576
+    ],
+    [
+     "Cratère Ouest",
+     0.6698,
+     23.4912
+    ]
+   ],
+   "photos": [
+    {
+     "id": "as11-40-5875",
+     "texte": "20 juillet 1969. Buzz Aldrin près du drapeau. Trop proche du module, il est tombé au décollage.",
+     "credit": "NASA · AS11-40-5875"
+    },
+    {
+     "id": "as11-40-5903",
+     "texte": "Buzz Aldrin photographié par Neil Armstrong, qui se reflète dans sa visière.",
+     "credit": "NASA · AS11-40-5903"
+    },
+    {
+     "id": "as11-40-5877",
+     "texte": "L’empreinte d’une botte dans la poussière. Sans vent ni pluie, elle peut durer des millions d’années.",
+     "credit": "NASA · AS11-40-5877"
+    },
+    {
+     "id": "as11-40-5948",
+     "texte": "Aldrin vient d’installer le sismomètre. Le module Eagle et le drapeau sont au fond.",
+     "credit": "NASA · AS11-40-5948"
+    },
+    {
+     "id": "as11-40-5927",
+     "texte": "Aldrin devant Eagle, prêt à sortir les instruments scientifiques.",
+     "credit": "NASA · AS11-40-5927"
+    },
+    {
+     "id": "as11-40-5899",
+     "texte": "La plaque fixée à l’échelle : « Nous sommes venus en paix pour toute l’humanité. »",
+     "credit": "NASA · AS11-40-5899"
+    }
+   ],
+   "ecart": 0.003,
+   "trajets": []
+  },
+  {
+   "id": "a12",
+   "nom": "Apollo 12",
+   "astre": "lune",
+   "lat": -3.01239,
+   "lon": -23.42157,
+   "image": [
+    "LRO_NAC_Apollo12_Mosaic_p",
+    16
+   ],
+   "vues": [
+    [
+     -3.0135,
+     -23.4256,
+     0.0115
+    ],
+    [
+     -3.0125,
+     -23.4218,
+     0.004
+    ],
+    [
+     -3.0158,
+     -23.419,
+     0.004
+    ],
+    [
+     -3.0098,
+     -23.4245,
+     0.0032
+    ]
+   ],
+   "drapeau": [
+    -3.01191,
+    -23.4217,
+    1
+   ],
+   "trajets": [
+    {
+     "nom": "1re sortie",
+     "genre": "sortie1",
+     "fichier": "Apollo12_path",
+     "cle": "Name",
+     "vaut": "Path1",
+     "tol": 1.5
+    },
+    {
+     "nom": "2e sortie",
+     "genre": "sortie2",
+     "fichier": "Apollo12_path",
+     "cle": "Name",
+     "vaut": "Path2",
+     "tol": 1.5
+    }
+   ],
+   "etapes": [
+    [
+     "Module Intrepid",
+     -3.01239,
+     -23.42157
+    ],
+    [
+     "Instruments",
+     -3.00947,
+     -23.42452
+    ],
+    [
+     "Cratère Middle Crescent",
+     -3.00316,
+     -23.43385
+    ],
+    [
+     "Cratère Head",
+     -3.01338,
+     -23.42685
+    ],
+    [
+     "Cratère Bench",
+     -3.01944,
+     -23.42921
+    ],
+    [
+     "Cratère Sharp",
+     -3.02052,
+     -23.43401
+    ],
+    [
+     "Cratère Halo",
+     -3.01942,
+     -23.42184
+    ],
+    [
+     "Sonde Surveyor 3",
+     -3.01584,
+     -23.41762
+    ],
+    [
+     "Cratère Block",
+     -3.013,
+     -23.41782
+    ]
+   ],
+   "photos": [
+    {
+     "id": "as12-47-6897",
+     "texte": "19 novembre 1969. Pete Conrad déploie le drapeau.",
+     "credit": "NASA · AS12-47-6897"
+    },
+    {
+     "id": "AS12-48-7134",
+     "texte": "Alan Bean près de Surveyor 3, une sonde posée là deux ans et demi plus tôt. Le module Intrepid est à l’horizon.",
+     "credit": "NASA · AS12-48-7134",
+     "ou": [
+      -3.01584,
+      -23.41762
+     ]
+    },
+    {
+     "id": "as12-48-7121",
+     "texte": "Surveyor 3 dans son cratère. Des pièces en ont été rapportées sur Terre.",
+     "credit": "NASA · AS12-48-7121",
+     "ou": [
+      -3.01584,
+      -23.41762
+     ]
+    },
+    {
+     "id": "as12-46-6729",
+     "texte": "Alan Bean descend l’échelle et rejoint Conrad.",
+     "credit": "NASA · AS12-46-6729"
+    },
+    {
+     "id": "as12-47-6988",
+     "texte": "Conrad au coffre à outils du module, près de l’antenne en parapluie.",
+     "credit": "NASA · AS12-47-6988"
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "a14",
+   "nom": "Apollo 14",
+   "astre": "lune",
+   "lat": -3.64518,
+   "lon": -17.47134,
+   "image": [
+    "LRO_NAC_Apollo14_Mosaic_p",
+    15
+   ],
+   "vues": [
+    [
+     -3.638,
+     -17.4528,
+     0.029
+    ],
+    [
+     -3.6448,
+     -17.4735,
+     0.0062
+    ],
+    [
+     -3.6325,
+     -17.434,
+     0.0075
+    ],
+    [
+     -3.6452,
+     -17.4714,
+     0.0028
+    ]
+   ],
+   "drapeau": [
+    -3.64495,
+    -17.47157,
+    1
+   ],
+   "trajets": [
+    {
+     "nom": "1re sortie",
+     "genre": "sortie1",
+     "fichier": "Apollo14_path",
+     "cle": "Name",
+     "vaut": "Path1",
+     "tol": 1.5
+    },
+    {
+     "nom": "2e sortie",
+     "genre": "sortie2",
+     "fichier": "Apollo14_path",
+     "cle": "Name",
+     "vaut": "Path2",
+     "tol": 1.5
+    }
+   ],
+   "etapes": [
+    [
+     "Module Antares",
+     -3.64518,
+     -17.47134
+    ],
+    [
+     "Instruments",
+     -3.64339,
+     -17.47706
+    ],
+    [
+     "Réflecteur laser",
+     -3.64345,
+     -17.47804
+    ],
+    [
+     "Cratère Cone",
+     -3.62368,
+     -17.43219
+    ],
+    [
+     "Station A",
+     -3.6423,
+     -17.46635
+    ],
+    [
+     "Station B",
+     -3.64093,
+     -17.45988
+    ],
+    [
+     "Station C′",
+     -3.63138,
+     -17.42757
+    ],
+    [
+     "Rochers blancs",
+     -3.6305,
+     -17.43006
+    ],
+    [
+     "Station E",
+     -3.64242,
+     -17.44881
+    ],
+    [
+     "Station G",
+     -3.6466,
+     -17.46336
+    ]
+   ],
+   "photos": [
+    {
+     "id": "as14_66_09232",
+     "texte": "5 février 1971. Alan Shepard et le drapeau, au début de la première sortie.",
+     "credit": "NASA · AS14-66-09232"
+    },
+    {
+     "id": "as14-66-9306",
+     "texte": "Le module Antares et le halo du Soleil dans l’objectif.",
+     "credit": "NASA · AS14-66-9306"
+    },
+    {
+     "id": "AS14-64-9089",
+     "texte": "Edgar Mitchell, carte en main, sur le chemin du cratère Cone.",
+     "credit": "NASA · AS14-64-9089",
+     "ou": [
+      -3.64093,
+      -17.45988
+     ]
+    },
+    {
+     "id": "as14-64-9135",
+     "texte": "Un rocher long d’un mètre et demi, photographié pendant la seconde sortie.",
+     "credit": "NASA · AS14-64-9135",
+     "ou": [
+      -3.63138,
+      -17.42757
+     ]
+    },
+    {
+     "id": "as14-66-9337",
+     "texte": "À gauche du centre, un manche lancé comme un javelot et, juste dessous, l’une des balles de golf frappées par Shepard.",
+     "credit": "NASA · AS14-66-9337"
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "a15",
+   "nom": "Apollo 15",
+   "astre": "lune",
+   "lat": 26.13224,
+   "lon": 3.634,
+   "image": [
+    "LRO_NAC_Apollo15_Mosaic_p",
+    16
+   ],
+   "vues": [
+    [
+     26.056,
+     3.622,
+     0.09
+    ],
+    [
+     26.1325,
+     3.634,
+     0.018
+    ],
+    [
+     26.1323,
+     3.6345,
+     0.0045
+    ],
+    [
+     25.9785,
+     3.674,
+     0.014
+    ]
+   ],
+   "drapeau": [
+    26.13255,
+    3.6342,
+    1
+   ],
+   "trajets": [
+    {
+     "nom": "1re sortie",
+     "genre": "sortie1",
+     "fichier": "Apollo15_path",
+     "cle": "name",
+     "vaut": "Traverse 1",
+     "tol": 3
+    },
+    {
+     "nom": "2e sortie",
+     "genre": "sortie2",
+     "fichier": "Apollo15_path",
+     "cle": "name",
+     "vaut": "Traverse 2",
+     "tol": 3
+    },
+    {
+     "nom": "3e sortie",
+     "genre": "sortie3",
+     "fichier": "Apollo15_path",
+     "cle": "name",
+     "vaut": "Traverse 3",
+     "tol": 3
+    }
+   ],
+   "etapes": [
+    [
+     "Module Falcon",
+     26.13224,
+     3.634
+    ],
+    [
+     "Instruments",
+     26.13398,
+     3.63052
+    ],
+    [
+     "Jeep lunaire",
+     26.13162,
+     3.63877
+    ],
+    [
+     "Cratère Elbow",
+     26.02903,
+     3.60183
+    ],
+    [
+     "Cratère Spur",
+     25.98173,
+     3.66745
+    ],
+    [
+     "Cratère Dune",
+     26.03664,
+     3.66362
+    ],
+    [
+     "Station 2",
+     26.01248,
+     3.58783
+    ],
+    [
+     "Station 3",
+     26.0707,
+     3.62009
+    ],
+    [
+     "Station 6",
+     25.97536,
+     3.68136
+    ],
+    [
+     "Bord de la rainure de Hadley",
+     26.12872,
+     3.5654
+    ]
+   ],
+   "photos": [
+    {
+     "id": "as15-88-11866",
+     "texte": "1er août 1971. James Irwin salue le drapeau, devant le module Falcon, la Jeep et le mont Hadley Delta.",
+     "credit": "NASA · AS15-88-11866"
+    },
+    {
+     "id": "as15-88-11863",
+     "texte": "David Scott, commandant, salue à son tour.",
+     "credit": "NASA · AS15-88-11863"
+    },
+    {
+     "id": "as15-88-11901",
+     "texte": "La Jeep lunaire, conduite pour la première fois. Le mont Hadley est à l’horizon.",
+     "credit": "NASA · AS15-88-11901",
+     "ou": [
+      26.13162,
+      3.63877
+     ]
+    },
+    {
+     "id": "as15-85-11451",
+     "texte": "David Scott et la Jeep au bord de la rainure de Hadley, profonde de 300 m.",
+     "credit": "NASA · AS15-85-11451",
+     "ou": [
+      26.02975,
+      3.60735
+     ]
+    },
+    {
+     "id": "as15-88-11894",
+     "texte": "La plaque laissée en mémoire de quatorze astronautes et cosmonautes disparus.",
+     "credit": "NASA · AS15-88-11894",
+     "ou": [
+      26.13162,
+      3.63877
+     ]
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "a16",
+   "nom": "Apollo 16",
+   "astre": "lune",
+   "lat": -8.9913,
+   "lon": 15.5144,
+   "image": [
+    "LRO_NAC_Apollo16_Mosaic_p",
+    14
+   ],
+   "vues": [
+    [
+     -8.976,
+     15.497,
+     0.15
+    ],
+    [
+     -8.991,
+     15.505,
+     0.026
+    ],
+    [
+     -8.9913,
+     15.5144,
+     0.006
+    ],
+    [
+     -8.842,
+     15.505,
+     0.02
+    ]
+   ],
+   "drapeau": [
+    -8.99089,
+    15.51414,
+    1
+   ],
+   "trajets": [
+    {
+     "nom": "Sorties 1, 2 et 3",
+     "genre": "sortie1",
+     "fichier": "Apollo16_path",
+     "tol": 3
+    }
+   ],
+   "etapes": [
+    [
+     "Module Orion",
+     -8.9913,
+     15.5144
+    ],
+    [
+     "Instruments",
+     -8.9938,
+     15.51202
+    ],
+    [
+     "Jeep lunaire",
+     -8.9909,
+     15.51712
+    ],
+    [
+     "Cratère Plum",
+     -8.9944,
+     15.46532
+    ],
+    [
+     "Cratère Flag",
+     -8.99,
+     15.46262
+    ],
+    [
+     "Cratère Buster",
+     -8.9906,
+     15.48642
+    ],
+    [
+     "Cratères Cinco",
+     -9.11821,
+     15.52962
+    ],
+    [
+     "Cratère North Ray",
+     -8.8337,
+     15.49892
+    ],
+    [
+     "Station 5",
+     -9.0991,
+     15.52562
+    ],
+    [
+     "Station 8",
+     -9.0831,
+     15.49152
+    ],
+    [
+     "Station 11",
+     -8.8472,
+     15.50912
+    ],
+    [
+     "Rocher Shadow",
+     -8.8684,
+     15.52222
+    ]
+   ],
+   "photos": [
+    {
+     "id": "as16-113-18339",
+     "texte": "21 avril 1972. John Young salue le drapeau en sautant, avec tout son équipement.",
+     "credit": "NASA · AS16-113-18339"
+    },
+    {
+     "id": "as16-107-17436",
+     "texte": "Le module Orion et la Jeep, pendant la première sortie.",
+     "credit": "NASA · AS16-107-17436"
+    },
+    {
+     "id": "as16-114-18423",
+     "texte": "Charles Duke ramasse des échantillons au bord du cratère Plum.",
+     "credit": "NASA · AS16-114-18423",
+     "ou": [
+      -8.9944,
+      15.46532
+     ]
+    },
+    {
+     "id": "as16-117-18825",
+     "texte": "John Young au bord du cratère North Ray, la combinaison grise de poussière.",
+     "credit": "NASA · AS16-117-18825",
+     "ou": [
+      -8.8472,
+      15.50912
+     ]
+    },
+    {
+     "id": "as16-117-18728",
+     "texte": "Le rocher Shadow, à l’arrêt 13. La pelle posée devant donne l’échelle.",
+     "credit": "NASA · AS16-117-18728",
+     "ou": [
+      -8.8684,
+      15.52222
+     ]
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "a17",
+   "nom": "Apollo 17",
+   "astre": "lune",
+   "lat": 20.19111,
+   "lon": 30.77228,
+   "image": [
+    "M129086118.nd.gcs",
+    15,
+    "NAC_DTM_APOLLO17_MOSAIC_120CM",
+    14
+   ],
+   "vues": [
+    [
+     20.2,
+     30.706,
+     0.17,
+     1
+    ],
+    [
+     20.191,
+     30.772,
+     0.03
+    ],
+    [
+     20.191,
+     30.7725,
+     0.0055
+    ],
+    [
+     20.2155,
+     30.6249,
+     0.009,
+     1
+    ]
+   ],
+   "releve": "Trajet approché : une droite d’un arrêt au suivant, à quelques dizaines de mètres près.",
+   "drapeau": [
+    20.19171,
+    30.77209,
+    1
+   ],
+   "trajets": [
+    {
+     "nom": "1re sortie",
+     "genre": "sortie1",
+     "points": [
+      [
+       20.19111,
+       30.77228
+      ],
+      [
+       20.19229,
+       30.76552
+      ],
+      [
+       20.19111,
+       30.77228
+      ],
+      [
+       20.1571,
+       30.78713
+      ],
+      [
+       20.17246,
+       30.78518
+      ],
+      [
+       20.19199,
+       30.7768
+      ],
+      [
+       20.19111,
+       30.77228
+      ]
+     ]
+    },
+    {
+     "nom": "2e sortie",
+     "genre": "sortie2",
+     "points": [
+      [
+       20.19111,
+       30.77228
+      ],
+      [
+       20.1762,
+       30.6866
+      ],
+      [
+       20.1832,
+       30.6446
+      ],
+      [
+       20.1852,
+       30.6266
+      ],
+      [
+       20.09936,
+       30.53093
+      ],
+      [
+       20.1112,
+       30.5486
+      ],
+      [
+       20.17422,
+       30.56616
+      ],
+      [
+       20.1852,
+       30.5916
+      ],
+      [
+       20.1962,
+       30.6006
+      ],
+      [
+       20.21552,
+       30.62487
+      ],
+      [
+       20.2162,
+       30.6676
+      ],
+      [
+       20.2092,
+       30.6926
+      ],
+      [
+       20.18592,
+       30.72671
+      ],
+      [
+       20.19111,
+       30.77228
+      ]
+     ]
+    },
+    {
+     "nom": "3e sortie",
+     "genre": "sortie3",
+     "points": [
+      [
+       20.19111,
+       30.77228
+      ],
+      [
+       20.19199,
+       30.7768
+      ],
+      [
+       20.2352,
+       30.7826
+      ],
+      [
+       20.2822,
+       30.7886
+      ],
+      [
+       20.29013,
+       30.80057
+      ],
+      [
+       20.29124,
+       30.81774
+      ],
+      [
+       20.2742,
+       30.8736
+      ],
+      [
+       20.27683,
+       30.87813
+      ],
+      [
+       20.23161,
+       30.83324
+      ],
+      [
+       20.1972,
+       30.8106
+      ],
+      [
+       20.19111,
+       30.77228
+      ],
+      [
+       20.18968,
+       30.77694
+      ]
+     ]
+    }
+   ],
+   "etapes": [
+    [
+     "Module Challenger",
+     20.19111,
+     30.77228
+    ],
+    [
+     "Instruments",
+     20.19229,
+     30.76552
+    ],
+    [
+     "Jeep lunaire",
+     20.18968,
+     30.77694
+    ],
+    [
+     "Station 1",
+     20.1571,
+     30.78713
+    ],
+    [
+     "Station 2, massif Sud",
+     20.09936,
+     30.53093
+    ],
+    [
+     "Station 3",
+     20.17422,
+     30.56616
+    ],
+    [
+     "Cratère Shorty",
+     20.21552,
+     30.62487
+    ],
+    [
+     "Cratère Camelot",
+     20.18592,
+     30.72671
+    ],
+    [
+     "Station 6, rocher fendu",
+     20.29013,
+     30.80057
+    ],
+    [
+     "Station 8",
+     20.27683,
+     30.87813
+    ],
+    [
+     "Cratère Van Serg",
+     20.23161,
+     30.83324
+    ]
+   ],
+   "photos": [
+    {
+     "id": "AS17-134-20384",
+     "texte": "Décembre 1972. Harrison Schmitt et le drapeau ; la Terre est au-dessus.",
+     "credit": "NASA · AS17-134-20384"
+    },
+    {
+     "id": "as17-147-22526",
+     "texte": "Eugene Cernan essaie la Jeep lunaire au début de la première sortie.",
+     "credit": "NASA · AS17-147-22526"
+    },
+    {
+     "id": "as17-137-20990",
+     "texte": "La poussière orange du cratère Shorty : des billes de verre d’une très ancienne éruption.",
+     "credit": "NASA · AS17-137-20990",
+     "ou": [
+      20.21552,
+      30.62487
+     ]
+    },
+    {
+     "id": "as17-140-21496",
+     "texte": "Schmitt près du rocher fendu de la station 6.",
+     "credit": "NASA · AS17-140-21496",
+     "ou": [
+      20.29013,
+      30.80057
+     ]
+    },
+    {
+     "id": "as17-146-22296",
+     "texte": "Schmitt au travail près de la Jeep, pendant la troisième sortie.",
+     "credit": "NASA · AS17-146-22296"
+    },
+    {
+     "id": "as17-134-20473",
+     "texte": "La Terre au-dessus de l’antenne de la Jeep.",
+     "credit": "NASA · AS17-134-20473"
+    },
+    {
+     "id": "AS17-145-22224",
+     "texte": "Cernan dans le module après la deuxième sortie, couvert de poussière.",
+     "credit": "NASA · AS17-145-22224"
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "msl",
+   "nom": "Curiosity",
+   "astre": "mars",
+   "lat": -4.58947,
+   "lon": 137.44163,
+   "image": [
+    "curiosity_hirise_mosaic",
+    16
+   ],
+   "vues": [
+    null,
+    [
+     -4.5895,
+     137.4425,
+     0.008
+    ],
+    [
+     -4.636,
+     137.402,
+     0.01
+    ],
+    [
+     0,
+     0,
+     0.012
+    ]
+   ],
+   "trajets": [
+    {
+     "nom": "Curiosity",
+     "genre": "rover",
+     "fichier": "msl_tr",
+     "tol": 5
+    }
+   ],
+   "etapes": [
+    [
+     "Bradbury, atterrissage",
+     -4.58947,
+     137.44163
+    ],
+    [
+     "Glenelg",
+     -4.59001,
+     137.44834
+    ],
+    [
+     "Kimberley",
+     -4.63634,
+     137.40217
+    ],
+    [
+     "Collines Pahrump",
+     -4.66241,
+     137.37724
+    ],
+    [
+     "Dunes Bagnold",
+     -4.67907,
+     137.36569
+    ],
+    [
+     "Buttes Murray",
+     -4.6954,
+     137.35334
+    ],
+    [
+     "Crête Vera Rubin",
+     -4.72053,
+     137.36832
+    ]
+   ],
+   "photos": [
+    {
+     "id": "PIA16239",
+     "texte": "Autoportrait de l’automne 2012 : 55 photos prises au bout du bras, puis assemblées.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA16239",
+     "sol": 84
+    },
+    {
+     "id": "PIA18390",
+     "texte": "Autoportrait au forage de Windjana, au printemps 2014.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA18390",
+     "sol": 613
+    },
+    {
+     "id": "PIA19400",
+     "texte": "15 avril 2015 : le Soleil se couche derrière le cratère Gale. Sur Mars, le couchant est bleu.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA19400",
+     "sol": 956
+    },
+    {
+     "id": "PIA20316",
+     "texte": "Au pied de la dune Namib, en janvier 2016.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA20316",
+     "sol": 1228
+    },
+    {
+     "id": "PIA21042",
+     "texte": "Les buttes Murray, restes d’anciennes dunes de sable pétrifiées, en septembre 2016.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA21042",
+     "sol": 1454
+    },
+    {
+     "id": "PIA20844",
+     "texte": "Autoportrait aux buttes Murray, en septembre 2016.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA20844",
+     "sol": 1463
+    },
+    {
+     "id": "PIA22210",
+     "texte": "Vue du cratère Gale depuis la crête Vera Rubin, en octobre 2017.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA22210",
+     "sol": 1856
+    },
+    {
+     "id": "PIA23378",
+     "texte": "Autoportrait à Glen Etive, en octobre 2019.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA23378",
+     "sol": 2553
+    },
+    {
+     "id": "PIA24543",
+     "texte": "Devant le mont Mercou, haut de 6 m, en mars 2021.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA24543",
+     "sol": 3070
+    },
+    {
+     "id": "PIA24937",
+     "texte": "Carte postale de novembre 2021 : deux heures du jour réunies, couleurs ajoutées.",
+     "credit": "NASA/JPL-Caltech · PIA24937",
+     "sol": 3299
+    },
+    {
+     "id": "PIA26367",
+     "texte": "Le chenal de Gediz Vallis, en mars 2024.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA26367",
+     "sol": 4142
+    },
+    {
+     "id": "PIA26559",
+     "texte": "Mai 2025 : les crêtes croisées, durcies par l’eau d’autrefois.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA26559",
+     "sol": 4451
+    },
+    {
+     "id": "PIA26680",
+     "texte": "Carte postale de novembre 2025 : matin et soir réunis, couleurs ajoutées.",
+     "credit": "NASA/JPL-Caltech · PIA26680",
+     "sol": 4722,
+     "v": "large"
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "m20",
+   "nom": "Perseverance",
+   "astre": "mars",
+   "lat": 18.44463,
+   "lon": 77.45089,
+   "image": [
+    "JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd",
+    17
+   ],
+   "vues": [
+    null,
+    [
+     18.4446,
+     77.4508,
+     0.01
+    ],
+    [
+     18.4386,
+     77.4,
+     0.03
+    ],
+    [
+     18.4945,
+     77.312,
+     0.014
+    ]
+   ],
+   "trajets": [
+    {
+     "nom": "Perseverance",
+     "genre": "rover",
+     "fichier": "m20_tr",
+     "tol": 5
+    },
+    {
+     "nom": "Vols d’Ingenuity",
+     "genre": "vol",
+     "fichier": "m20_he",
+     "tol": 5
+    }
+   ],
+   "etapes": [
+    [
+     "Atterrissage",
+     18.44463,
+     77.45089
+    ]
+   ],
+   "photos": [
+    {
+     "id": "PIA24542",
+     "texte": "6 avril 2021 : autoportrait avec le petit hélicoptère Ingenuity, à gauche.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA24542",
+     "sol": 46
+    },
+    {
+     "id": "PIA24547",
+     "texte": "Ingenuity de près, deux semaines avant le premier vol motorisé sur une autre planète.",
+     "credit": "NASA/JPL-Caltech/ASU · PIA24547",
+     "sol": 45
+    },
+    {
+     "id": "PIA24802",
+     "texte": "La butte Kodiak, reste d’un ancien delta, vue à 2,2 km en avril 2021.",
+     "credit": "NASA/JPL-Caltech/ASU/MSSS · PIA24802",
+     "sol": 57
+    },
+    {
+     "id": "PIA25075",
+     "texte": "La colline Santa Cruz, en avril 2021.",
+     "credit": "NASA/JPL-Caltech/ASU/MSSS · PIA25075",
+     "sol": 68
+    },
+    {
+     "id": "PIA24921",
+     "texte": "Le delta de Jezero, en juin 2022 : 1 118 photos assemblées.",
+     "credit": "NASA/JPL-Caltech/ASU/MSSS · PIA24921",
+     "sol": 466
+    },
+    {
+     "id": "PIA25681",
+     "texte": "Janvier 2023 : le dépôt des tubes d’échantillons, à Three Forks.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA25681",
+     "sol": 684
+    },
+    {
+     "id": "PIA25884",
+     "texte": "Le rover vu du ciel par Ingenuity, au bord du cratère Belva, en avril 2023.",
+     "credit": "NASA/JPL-Caltech · PIA25884",
+     "sol": 772
+    },
+    {
+     "id": "PIA26238",
+     "texte": "Ingenuity après son dernier vol, une pale brisée ; février 2024.",
+     "credit": "NASA/JPL-Caltech/LANL/CNES/CNRS · PIA26238",
+     "sol": 1072
+    },
+    {
+     "id": "PIA26368",
+     "texte": "La roche Cheyava Falls et ses « taches de léopard », en juillet 2024 : une trace possible, non prouvée, de vie ancienne.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA26368",
+     "sol": 1212
+    },
+    {
+     "id": "PIA26344",
+     "texte": "Autoportrait avec Cheyava Falls, en juillet 2024.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA26344",
+     "sol": 1218
+    },
+    {
+     "id": "PIA26511",
+     "texte": "Décembre 2024 : arrivée au sommet du bord du cratère.",
+     "credit": "NASA/JPL-Caltech · PIA26511",
+     "sol": 1354
+    },
+    {
+     "id": "PIA26574",
+     "texte": "10 mai 2025 : autoportrait, avec un tourbillon de poussière à l’horizon.",
+     "credit": "NASA/JPL-Caltech/MSSS · PIA26574",
+     "sol": 1500
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "mera",
+   "nom": "Spirit",
+   "astre": "mars",
+   "lat": -14.57189,
+   "lon": 175.47848,
+   "image": [
+    "spirit_hirise_mosaic",
+    17
+   ],
+   "vues": [
+    [
+     -14.588,
+     175.506,
+     0.034
+    ],
+    [
+     -14.5715,
+     175.4795,
+     0.005
+    ],
+    [
+     -14.5921,
+     175.525,
+     0.007
+    ],
+    [
+     -14.6062,
+     175.5312,
+     0.004
+    ]
+   ],
+   "releve": "Rover actif de 2004 à 2010. Il s’est ensablé à Troy.",
+   "trajets": [
+    {
+     "nom": "Spirit",
+     "genre": "rover",
+     "fichier": "spirit_path",
+     "tol": 4
+    }
+   ],
+   "etapes": [
+    [
+     "Atterrissage",
+     -14.57189,
+     175.47848
+    ],
+    [
+     "Cratère Bonneville",
+     -14.56861,
+     175.4824
+    ],
+    [
+     "Pot of Gold",
+     -14.58896,
+     175.51572
+    ],
+    [
+     "Colline Husband",
+     -14.5921,
+     175.52469
+    ],
+    [
+     "Roche Comanche",
+     -14.594,
+     175.52875
+    ],
+    [
+     "Home Plate",
+     -14.60612,
+     175.5313
+    ],
+    [
+     "Troy, ensablé",
+     -14.60599,
+     175.53074
+    ]
+   ],
+   "photos": [
+    {
+     "id": "PIA07997",
+     "texte": "19 mai 2005 : le Soleil passe sous le bord du cratère Gusev.",
+     "credit": "NASA/JPL/Texas A&M/Cornell · PIA07997",
+     "ou": [
+      -14.5905,
+      175.5235
+     ]
+    },
+    {
+     "id": "PIA07882",
+     "texte": "Mars 2005 : la montée de la colline Husband.",
+     "credit": "NASA/JPL/Cornell · PIA07882",
+     "ou": [
+      -14.5905,
+      175.5235
+     ]
+    },
+    {
+     "id": "PIA17760",
+     "texte": "Octobre 2005 : vue vers le sud depuis le sommet de la colline Husband.",
+     "credit": "NASA/JPL-Caltech/Cornell · PIA17760",
+     "ou": [
+      -14.5921,
+      175.52469
+     ]
+    },
+    {
+     "id": "PIA02689",
+     "texte": "Roches en couches de Home Plate. Couleurs renforcées.",
+     "credit": "NASA/JPL-Caltech/USGS/Cornell · PIA02689",
+     "ou": [
+      -14.60612,
+      175.5313
+     ]
+    },
+    {
+     "id": "PIA16440",
+     "texte": "Le panorama McMurdo, pris pendant l’hiver 2006.",
+     "credit": "NASA/JPL-Caltech/Cornell/ASU · PIA16440",
+     "ou": [
+      -14.60612,
+      175.5313
+     ]
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "merb",
+   "nom": "Opportunity",
+   "astre": "mars",
+   "lat": -1.94817,
+   "lon": -5.52552,
+   "image": [
+    "opportunity_hirise_mosaic",
+    17
+   ],
+   "vues": [
+    [
+     -2.135,
+     -5.446,
+     0.2
+    ],
+    [
+     -1.9495,
+     -5.52,
+     0.0125
+    ],
+    [
+     -2.053,
+     -5.503,
+     0.014
+    ],
+    [
+     -2.3,
+     -5.355,
+     0.03
+    ]
+   ],
+   "releve": "Rover actif de 2004 à 2018 : 45 km. Le trajet publié s’arrête un peu avant la fin.",
+   "trajets": [
+    {
+     "nom": "Opportunity",
+     "genre": "rover",
+     "fichier": "opportunity_path",
+     "tol": 5
+    }
+   ],
+   "etapes": [
+    [
+     "Cratère Eagle, atterrissage",
+     -1.94837,
+     -5.52537
+    ],
+    [
+     "Cratère Endurance",
+     -1.95006,
+     -5.5139
+    ],
+    [
+     "Bouclier thermique",
+     -1.95495,
+     -5.51363
+    ],
+    [
+     "Cratère Victoria",
+     -2.05239,
+     -5.50624
+    ],
+    [
+     "Cratère Endeavour",
+     -2.23291,
+     -5.36207
+    ],
+    [
+     "Vallée Marathon",
+     -2.31476,
+     -5.35252
+    ],
+    [
+     "Vallée Perseverance",
+     -2.33083,
+     -5.34893
+    ]
+   ],
+   "photos": [
+    {
+     "id": "PIA07269",
+     "texte": "Janvier 2005 : la première météorite trouvée sur une autre planète, faite de fer.",
+     "credit": "NASA/JPL/Cornell · PIA07269",
+     "ou": [
+      -1.95495,
+      -5.51363
+     ]
+    },
+    {
+     "id": "PIA09104",
+     "texte": "Le cratère Victoria vu du cap Verde.",
+     "credit": "NASA/JPL-Caltech/Cornell · PIA09104",
+     "ou": [
+      -2.05239,
+      -5.50624
+     ]
+    },
+    {
+     "id": "PIA10230",
+     "texte": "Au fond de la baie Duck, dans le cratère Victoria, fin 2007.",
+     "credit": "NASA/JPL-Caltech/Cornell · PIA10230",
+     "ou": [
+      -2.05239,
+      -5.50624
+     ]
+    },
+    {
+     "id": "PIA15684",
+     "texte": "L’ombre du rover devant le cratère Endeavour.",
+     "credit": "NASA/JPL-Caltech/Cornell/ASU · PIA15684",
+     "ou": [
+      -2.23291,
+      -5.36207
+     ]
+    },
+    {
+     "id": "PIA17759",
+     "texte": "Autoportrait de janvier 2014, dix ans après l’arrivée.",
+     "credit": "NASA/JPL-Caltech/Cornell/ASU · PIA17759",
+     "ou": [
+      -2.23291,
+      -5.36207
+     ]
+    },
+    {
+     "id": "PIA20749",
+     "texte": "La vallée Marathon, au printemps 2016.",
+     "credit": "NASA/JPL-Caltech/Cornell/ASU · PIA20749",
+     "ou": [
+      -2.31476,
+      -5.35252
+     ]
+    },
+    {
+     "id": "PIA22909",
+     "texte": "Le dernier panorama, en mai et juin 2018, avant la tempête de poussière.",
+     "credit": "NASA/JPL-Caltech/Cornell/ASU · PIA22909",
+     "ou": [
+      -2.33083,
+      -5.34893
+     ]
+    }
+   ],
+   "ecart": 0.003
+  },
+  {
+   "id": "mpf",
+   "nom": "Sojourner",
+   "astre": "mars",
+   "lat": 19.09723,
+   "lon": -33.25392,
+   "image": [
+    "sojourner_hirise_mosaic",
+    16
+   ],
+   "vues": [
+    [
+     19.0948,
+     -33.2515,
+     0.008
+    ],
+    [
+     19.0972,
+     -33.2539,
+     0.003
+    ],
+    [
+     19.0917,
+     -33.249,
+     0.002
+    ],
+    [
+     19.0929,
+     -33.2526,
+     0.002
+    ]
+   ],
+   "releve": "1997 : le premier rover sur Mars est resté à une douzaine de mètres de sa station.",
+   "etapes": [
+    [
+     "Station Pathfinder",
+     19.09723,
+     -33.25392
+    ],
+    [
+     "Parachute",
+     19.0931,
+     -33.2524
+    ],
+    [
+     "Bouclier thermique",
+     19.09166,
+     -33.24908
+    ]
+   ],
+   "photos": [
+    {
+     "id": "PIA00766",
+     "texte": "Sojourner, grand comme un four à micro-ondes, mesure le rocher Yogi.",
+     "credit": "NASA/JPL · PIA00766"
+    },
+    {
+     "id": "PIA00967",
+     "texte": "Sojourner contre le rocher Moe.",
+     "credit": "NASA/JPL · PIA00967"
+    }
+   ],
+   "ecart": 0.003,
+   "trajets": []
+  },
+  {
+   "id": "vik1",
+   "nom": "Viking 1",
+   "astre": "mars",
+   "lat": 22.27185,
+   "lon": -47.95217,
+   "etapes": [],
+   "photos": [
+    {
+     "id": "PIA00381",
+     "texte": "20 juillet 1976 : la première photo prise sur le sol de Mars, quelques minutes après l’arrivée.",
+     "credit": "NASA/JPL · PIA00381"
+    },
+    {
+     "id": "PIA00382",
+     "texte": "Le premier panorama de Mars.",
+     "credit": "NASA/JPL · PIA00382"
+    }
+   ],
+   "ecart": 0.003,
+   "trajets": []
+  },
+  {
+   "id": "vik2",
+   "nom": "Viking 2",
+   "astre": "mars",
+   "lat": 47.66728,
+   "lon": 134.28096,
+   "etapes": [],
+   "photos": [
+    {
+     "id": "PIA00573",
+     "texte": "Du givre au pied de la sonde.",
+     "credit": "NASA/JPL · PIA00573"
+    }
+   ],
+   "ecart": 0.003,
+   "trajets": []
+  },
+  {
+   "id": "phx",
+   "nom": "Phoenix",
+   "astre": "mars",
+   "lat": 68.2185,
+   "lon": -125.75468,
+   "etapes": [],
+   "photos": [
+    {
+     "id": "PIA13804",
+     "texte": "2008 : la plaine arctique où Phoenix s’est posée.",
+     "credit": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M · PIA13804"
+    },
+    {
+     "id": "PIA10910",
+     "texte": "De la glace d’eau, en blanc, mise au jour par la pelle.",
+     "credit": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M · PIA10910"
+    },
+    {
+     "id": "PIA10793",
+     "texte": "Le bras robotisé, un échantillon dans la pelle.",
+     "credit": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M · PIA10793"
+    }
+   ],
+   "ecart": 0.003,
+   "trajets": []
+  },
+  {
+   "id": "nsy",
+   "nom": "InSight",
+   "astre": "mars",
+   "lat": 4.5024,
+   "lon": 135.62345,
+   "etapes": [],
+   "photos": [
+    {
+     "id": "PIA22876",
+     "texte": "6 décembre 2018 : premier autoportrait, tout propre.",
+     "credit": "NASA/JPL-Caltech · PIA22876"
+    },
+    {
+     "id": "PIA23177",
+     "texte": "Le sismomètre sous son dôme. Il a enregistré plus de 1 300 séismes.",
+     "credit": "NASA/JPL-Caltech · PIA23177"
+    },
+    {
+     "id": "PIA25287",
+     "texte": "24 avril 2022 : dernier autoportrait, sous la poussière.",
+     "credit": "NASA/JPL-Caltech · PIA25287"
+    }
+   ],
+   "ecart": 0.003,
+   "trajets": []
+  }
+ ]
+}

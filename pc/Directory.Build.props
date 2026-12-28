@@ -1,0 +1,7 @@
+<Project>
+  <!-- Sorties hors du dossier synchronisé. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(USERPROFILE)\.builds\ExplorateurSpatial\pc-obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(USERPROFILE)\.builds\ExplorateurSpatial\pc-bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

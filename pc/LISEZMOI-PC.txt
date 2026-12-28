@@ -1,0 +1,40 @@
+﻿EXPLORATEUR SPATIAL pour Windows
+
+INSTALLER
+1. Clic droit sur le fichier zip, puis « Extraire tout ». Ne pas lancer l'application depuis l'intérieur du zip.
+2. Dans le dossier extrait, ouvrir ExplorateurSpatial.exe. Garder tous les fichiers ensemble.
+
+Si Windows affiche « Windows a protégé votre ordinateur » : l'application n'est pas signée. Ne continuer
+(« Informations complémentaires », puis « Exécuter quand même ») que si ce zip vient bien d'une personne de confiance.
+
+IL FAUT
+- Windows 10 ou 11, 64 bits. Internet sert à télécharger, en s'approchant, les photos fines de la
+  Terre, de la Lune, de Mars et de Mercure ; elles restent ensuite sur l'ordinateur. Pour l'empêcher, ou les préparer
+  d'avance : réglages (bouton en haut à droite), « Téléchargements ». Une nouvelle version les garde.
+- Le composant Microsoft Edge WebView2, déjà présent sur Windows 11 et sur la plupart des Windows 10.
+  S'il manque, l'application affiche une erreur : l'installer depuis le site de Microsoft (« WebView2 Runtime »).
+
+SOURIS
+Clic                       aller vers un astre, toucher les écrans du cockpit
+Glisser                    tourner autour d'un astre ; en vol libre, tourner : on avance vers le centre de l'écran
+Molette                    s'approcher ou s'éloigner ; en vol, accélérer ou ralentir
+Clic droit maintenu        diriger à bord
+Clic gauche maintenu       regarder autour de soi à bord
+Clic du milieu             regarder droit devant
+F11                        plein écran (Échap pour en sortir)
+
+CLAVIER
+Flèches                    tourner, incliner vers le haut ou le bas
+Z / S                      avancer, reculer
+A / E                      monter, descendre, près d'une planète
+Q / D                      glisser à gauche, à droite
+W / X                      augmenter, réduire la vitesse de ces déplacements (curseur Vitesse)
+Maj (tenue)                booster : quatre fois plus vite
+
+Les touches du clavier sont rappelées en bas de l'écran et se changent dans les réglages, onglet « Clavier ».
+Une manette de jeu fonctionne aussi.
+
+DÉSINSTALLER
+Supprimer le dossier extrait, puis %LOCALAPPDATA%\ExplorateurSpatial (réglages, images téléchargées et journal, gardés sur l'ordinateur).
+
+Les crédits des images figurent dans l'application. Licences des composants : dossier « licences ».

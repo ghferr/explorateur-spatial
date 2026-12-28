@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#04060f">
+<title>Explorateur spatial</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<canvas id="toile"></canvas>
+<div id="attente" role="status">Approche de la Terre…</div>
+<div id="avis" role="alert" hidden></div>
+<header class="hud">
+  <div><h1 id="nom">Terre</h1><p id="texte"></p><p id="liaison" role="status" hidden></p></div>
+  <button id="ouvrir" aria-label="Réglages">⚙</button>
+</header>
+<div id="lieux" class="hud">
+  <select id="destination" aria-label="Choisir une destination"></select>
+  <button id="france">France</button>
+  <button id="position">Ma position</button>
+  <button id="jour">Plein jour</button>
+  <button id="orbites"></button>
+  <select id="altitude" aria-label="Choisir l’altitude"></select>
+  <label id="l-vitesse">Vitesse<input type="range" id="vitesse" min="10" max="300" step="10"></label>
+</div>
+<div id="zoom" class="hud">
+  <button id="plus" aria-label="S’approcher">+</button>
+  <button id="moins" aria-label="S’éloigner">−</button>
+</div>
+<nav class="hud">
+  <button id="precedent" aria-label="Astre précédent">◀</button>
+  <button id="survol">Survoler</button>
+  <button id="monde">Galaxies</button>
+  <button id="libre">Vol libre</button>
+  <button id="cockpit">Cockpit</button>
+  <button id="casque" class="fort">Casque VR</button>
+  <button id="suivant" aria-label="Astre suivant">▶</button>
+  <p id="touches" aria-label="Touches du clavier"></p>
+</nav>
+<dialog id="reglages" aria-labelledby="titre-reglages">
+  <div class="tete"><h2 id="titre-reglages">Réglages</h2><button type="button" id="fermer" class="fort">Fermer</button></div>
+  <div id="onglets" role="tablist" aria-label="Thèmes">
+    <button type="button" role="tab" id="o-affichage" aria-controls="page-affichage" aria-selected="true" tabindex="0">Affichage</button>
+    <button type="button" role="tab" id="o-vol" aria-controls="page-vol" aria-selected="false" tabindex="-1">Vol</button>
+    <button type="button" role="tab" id="o-telechargements" aria-controls="page-telechargements" aria-selected="false" tabindex="-1">Téléchargements</button>
+    <button type="button" role="tab" id="o-casque" aria-controls="page-casque" aria-selected="false" tabindex="-1">Casque</button>
+    <button type="button" role="tab" id="o-telecommande" aria-controls="page-telecommande" aria-selected="false" tabindex="-1">Télécommande</button>
+    <button type="button" role="tab" id="o-clavier" aria-controls="page-clavier" aria-selected="false" tabindex="-1">Clavier</button>
+    <button type="button" role="tab" id="o-apropos" aria-controls="page-apropos" aria-selected="false" tabindex="-1">À propos</button>
+  </div>
+  <div id="pages">
+    <section role="tabpanel" id="page-affichage" aria-labelledby="o-affichage">
+      <fieldset class="choix" id="r-plafond"><legend>Netteté des images</legend>
+        <label><input type="radio" name="plafond" value="auto"><span>Automatique</span></label>
+        <label><input type="radio" name="plafond" value="2k"><span>Légère</span></label>
+        <label><input type="radio" name="plafond" value="4k"><span>Haute</span></label>
+        <label><input type="radio" name="plafond" value="8k"><span>Maximale</span></label>
+      </fieldset>
+      <label>Densité des nuages : <output id="v-nuages"></output>
+        <input type="range" id="r-nuages" min="0" max="100" step="5"></label>
+      <label>Hauteur des montagnes : <output id="v-relief"></output>
+        <input type="range" id="r-relief" min="0" max="200" step="10"></label>
+      <label><input type="checkbox" id="r-jour"> Plein jour permanent sur les planètes</label>
+      <label><input type="checkbox" id="r-noms"> Noms des astres et des lunes, orbites</label>
+      <label><input type="checkbox" id="r-gravite"> Lignes de gravité, plus visibles de loin</label>
+      <label><input type="checkbox" id="r-lieux"> Noms des lieux : pays, villes, mers de la Lune, sites Apollo, rovers</label>
+      <label><input type="checkbox" id="r-missions"> Missions sur la Lune et Mars : trajets, drapeaux, photos</label>
+      <label><input type="checkbox" id="r-position"> Montrer ma position approximative</label>
+    </section>
+    <section role="tabpanel" id="page-vol" aria-labelledby="o-vol" hidden>
+      <label>Vitesse de vol et de survol : <output id="v-allure"></output>
+        <input type="range" id="r-allure" min="10" max="300" step="10"></label>
+      <label>Sensibilité du pilotage : <output id="v-sensibilite"></output>
+        <input type="range" id="r-sensibilite" min="30" max="200" step="10"></label>
+      <label>Bruit du moteur : <output id="v-son"></output>
+        <input type="range" id="r-son" min="0" max="100" step="5"></label>
+      <label><input type="checkbox" id="r-capture"> En vol libre, être pris en orbite par les astres proches</label>
+      <label><input type="checkbox" id="r-inverse"> Joystick vers l’avant pour piquer, comme en avion</label>
+      <h3>Mouvement des astres</h3>
+      <label>Autour du Soleil : <output id="v-orbites"></output>
+        <input type="range" id="r-orbites" min="0" max="4" step="1"></label>
+      <label>Sur eux-mêmes, et leurs lunes : <output id="v-rotation"></output>
+        <input type="range" id="r-rotation" min="0" max="1000" step="50"></label>
+      <label><input type="checkbox" id="r-auto"> Tourner doucement autour de l’astre quand on ne touche à rien</label>
+    </section>
+    <section role="tabpanel" id="page-telechargements" aria-labelledby="o-telechargements" hidden>
+      <fieldset class="choix" id="r-hd"><legend>Télécharger les images fines en volant</legend>
+        <label><input type="radio" name="hd" value="wifi"><span>Sauf réseau mobile</span></label>
+        <label><input type="radio" name="hd" value="toujours"><span>Toujours</span></label>
+        <label><input type="radio" name="hd" value="garde"><span>Jamais</span></label>
+      </fieldset>
+      <h3>Préparer pour le hors-ligne</h3>
+      <div id="h-liste" class="lignes"></div>
+      <p id="h-etat" role="status"></p>
+      <div id="b-photos">
+        <h3>France très fine, par département</h3>
+        <input type="search" id="p-filtre" placeholder="Chercher un département" aria-label="Chercher un département" autocomplete="off">
+        <div id="p-liste" class="lignes" role="group" aria-label="Départements"></div>
+        <div class="actions"><button type="button" id="p-action">Télécharger</button><button type="button" id="p-retirer" hidden>Retirer</button></div>
+        <p id="p-etat" role="status"></p>
+      </div>
+      <button type="button" id="horsligne">Garder aussi les cartes de base (50 Mo)</button>
+      <button type="button" id="h-vider">Effacer les images fines</button>
+      <p class="credits">Tout reste sur cet appareil, même après une mise à jour de l’application. La NASA, l’IGN et Amazon voient quelles régions vous survolez et quelles photos vous ouvrez, comme pour une carte en ligne. En partage de connexion, un appareil se croit en Wi-Fi.</p>
+    </section>
+    <section role="tabpanel" id="page-casque" aria-labelledby="o-casque" hidden>
+      <div id="b-liaison">
+      <fieldset class="choix" id="r-role"><legend>Cet appareil est</legend>
+        <label><input type="radio" name="role" value=""><span>Seul</span></label>
+        <label><input type="radio" name="role" value="tablette"><span>Tablette qui pilote</span></label>
+        <label><input type="radio" name="role" value="casque"><span>Casque qui suit</span></label>
+      </fieldset>
+      <label id="l-code" hidden>Code commun aux deux appareils
+        <input id="r-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 chiffres"> <small id="code-aide"></small></label>
+      <p class="credits">Mettez les deux appareils sur le même Wi-Fi, ou connectez la tablette au partage de connexion du téléphone. La liaison est directe, chiffrée, et ne consomme pas de données mobiles.</p>
+      <button type="button" id="partage">Ouvrir le partage de connexion</button>
+      </div>
+      <h3>Lentilles</h3>
+      <label><input type="checkbox" id="r-lentilles"> Corriger la déformation des lentilles</label>
+      <label>Largeur de l’écran, téléphone couché : <output id="v-largeurEcran"></output>
+        <input type="range" id="r-largeurEcran" min="110" max="175" step="1"></label>
+      <label>Écart entre les lentilles : <output id="v-ecartLentilles"></output>
+        <input type="range" id="r-ecartLentilles" min="54" max="72" step="1"></label>
+    </section>
+    <section role="tabpanel" id="page-telecommande" aria-labelledby="o-telecommande" hidden>
+      <p id="t-etat" role="status"></p>
+      <p class="credits">Touchez une action, puis appuyez sur le bouton voulu.</p>
+      <div id="t-liste" class="lignes"></div>
+      <button type="button" id="t-oublier">Revenir aux réglages d’origine</button>
+    </section>
+    <section role="tabpanel" id="page-clavier" aria-labelledby="o-clavier" hidden>
+      <p id="k-etat" role="status"></p>
+      <p class="credits">Choisissez une commande, puis appuyez sur la touche voulue. Échap annule.</p>
+      <div id="k-liste" class="lignes"></div>
+      <button type="button" id="k-oublier">Revenir aux touches d’origine</button>
+      <label><input type="checkbox" id="r-touches"> Rappeler les touches en bas des grands écrans</label>
+    </section>
+    <section role="tabpanel" id="page-apropos" aria-labelledby="o-apropos" hidden>
+      <p class="credits">Votre position n’est jamais enregistrée ; en vous y rendant, les photos de la région sont demandées en ligne.</p>
+      <p class="credits">Cartes des astres : <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, d’après la NASA, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, redimensionnées. France : photos IGN, BD ORTHO, Géoplateforme (<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte</a>), 2026, réassemblées ; relief : Terrain Tiles (Mapzen, SRTM et GMTED2010 de l’USGS, ETOPO1 de la NOAA) ; communes : geo.api.gouv.fr (Licence Ouverte) ; cours d’eau : Natural Earth. Lune : LRO WAC (NASA / GSFC / Arizona State University) et altimètre LOLA (NASA) ; Mars : Viking (NASA / USGS) et altimètre MOLA (NASA) ; Mercure : MESSENGER (NASA / JHU APL / Carnegie Institution), par NASA Trek ; sites des missions : LROC NAC (NASA / GSFC / Arizona State University) et HiRISE (NASA / JPL-Caltech / University of Arizona) ; trajets : NASA / JPL-Caltech, NASA Trek, Haase et al. 2019 ; drapeaux : Apollo Lunar Surface Journal, agrandis ; photos : NASA, crédit sous chacune ; Terre : Blue Marble et Landsat WELD (NASA / USGS), par GIBS. Moteur : Three.js (MIT). Distances et épaisseur des atmosphères adaptées à la visite ; galaxies reconstituées par calcul.</p>
+    </section>
+  </div>
+</dialog>
+<dialog id="galerie" aria-labelledby="g-titre">
+  <div class="tete"><h2 id="g-titre"></h2><small id="g-rang"></small><button type="button" id="g-fermer" class="fort">Fermer</button></div>
+  <div class="cadre"><img id="g-photo" alt="" draggable="false"><p id="g-etat" role="status"></p></div>
+  <div class="legende"><p id="g-texte"></p><p id="g-trajet" class="credits"></p><p id="g-credit" class="credits"></p></div>
+  <div class="actions"><button type="button" id="g-avant">◀ Précédente</button><button type="button" id="g-aller">Y aller</button><button type="button" id="g-apres">Suivante ▶</button></div>
+</dialog>
+</body>
+</html>

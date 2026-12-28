@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>icone.ico</ApplicationIcon>
+    <AssemblyTitle>Explorateur spatial</AssemblyTitle>
+    <Version>1.22.0</Version>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="[1.0.4314.35]" />
+  </ItemGroup>
+  <!-- La variante WPF du composant ne sert pas, et se heurte à WindowsBase. -->
+  <Target Name="SansWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup><Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" /></ItemGroup>
+  </Target>
+  <!-- Zip à transmettre (outils/zip-pc.ps1) : .NET embarqué dans la version présente au cache, sans téléchargement. -->
+  <Target Name="NetEmbarque" BeforeTargets="ProcessFrameworkReferences" Condition="'$(NetEmbarque)' != ''">
+    <ItemGroup><KnownFrameworkReference Update="@(KnownFrameworkReference)" Condition="'%(TargetFramework)' == 'net8.0'" LatestRuntimeFrameworkVersion="$(NetEmbarque)" />
+      <KnownILLinkPack Update="@(KnownILLinkPack)" Condition="'%(TargetFramework)' == 'net8.0'" ILLinkPackVersion="$(NetEmbarque)" /></ItemGroup>
+  </Target>
+</Project>

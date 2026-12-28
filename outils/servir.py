@@ -14,8 +14,12 @@ class Fichiers(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Serveur(ThreadingHTTPServer):
+    request_queue_size = 128  # 5 par défaut : la page demande plus de trente fichiers d'un coup, et ceux de trop étaient refusés
+
+
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8123
     site = Path(__file__).resolve().parent.parent / "site"
     print(f"http://127.0.0.1:{port}  (Ctrl+C pour arrêter)")
-    ThreadingHTTPServer(("127.0.0.1", port), partial(Fichiers, directory=str(site))).serve_forever()
+    Serveur(("127.0.0.1", port), partial(Fichiers, directory=str(site))).serve_forever()

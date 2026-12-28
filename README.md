@@ -1,18 +1,52 @@
 # Explorateur spatial
 
-Visite en relief du Système solaire et de six grandes galaxies, sur téléphone, avec ou sans support VR de type Cardboard.
+Le Système solaire en 3D, à visiter comme bon vous semble. Gratuit, open source, et sans combinaison à enfiler.
+
+![Le Système solaire vu de loin, au-dessus d’une toile creusée sous chaque astre](captures/ensemble.jpg)
+
+## Ce qu’on y fait
+
+Vous choisissez un astre. Vous tournez autour, vous le survolez, ou vous partez en vol libre. Vous pouvez aussi monter à bord d’un vaisseau et regarder défiler le paysage derrière les vitres du cockpit.
+
+Au menu : le Soleil, les planètes, la Lune, les lunes de Jupiter et de Saturne. Faufilez-vous entre les blocs de glace des anneaux de Saturne, traversez la ceinture d’astéroïdes, puis allez voir plus loin : six galaxies et les Piliers de la création.
+
+Sur Terre, il fait jour d’un côté, et les villes s’allument de l’autre. Les montagnes sortent du sol. Au-dessus de la France, vous descendez jusqu’à 8 km et les noms des communes apparaissent. Oui, vous allez chercher la vôtre.
+
+Sur la Lune et sur Mars, allez voir où les astronautes d’Apollo et les rovers ont traîné leurs semelles et leurs roues. Leurs grands trajets sont dessinés sur de vraies photos prises d’orbite, les drapeaux sont là, et 81 photos des missions vous attendent.
+
+Et prenez du recul : sous chaque astre, une toile se creuse. Ce sont les lignes de gravité.
+
+| | |
+|---|---|
+| ![La Terre, moitié au soleil, moitié dans la nuit, Jupiter derrière elle](captures/terre.jpg)<br>Le jour, la nuit, et Jupiter qui passe derrière | ![Saturne et ses anneaux](captures/saturne.jpg)<br>Saturne. Les anneaux se traversent |
+| ![L’Europe vue depuis le cockpit vitré du vaisseau](captures/cockpit.jpg)<br>La place du pilote est libre | ![Le site d’Apollo 17 sur la Lune](captures/apollo.jpg)<br>Apollo 17 : des gens sont passés par là |
+| ![Le centre de la France survolé, avec le nom des communes](captures/france.jpg)<br>On descend, et les communes apparaissent | ![La Voie lactée](captures/galaxie.jpg)<br>La Voie lactée. Vous habitez dedans |
+
+## Où l’essayer
+
+Sur un PC Windows, à la souris, au clavier ou à la manette. Sur Android aussi. Glissez le téléphone dans un casque en carton (type Cardboard) et vous voilà en réalité virtuelle ; une télécommande Bluetooth ou une manette rend service. Avec une tablette, l’un pilote pendant que l’autre regarde dans le casque.
+
+Pour Windows, tout est prêt : [téléchargez le zip](../../releases/latest), extrayez tout, ouvrez `ExplorateurSpatial.exe`. Windows peut vous prévenir que l’application n’est pas signée. Gardez Internet la première fois : les images fines se téléchargent à mesure que vous approchez, puis restent sur l’ordinateur.
+
+Pour Android, il faut pour l’instant construire l’application vous-même.
+
+## Le vrai et l’arrangé
+
+Sont vrais : les tailles relatives des planètes, les cartes de leur surface, les durées de leurs années les unes par rapport aux autres.
+
+Sont arrangés : les distances, très raccourcies, sinon vous y seriez encore. Le Soleil, réduit cinq fois. Les reliefs, exagérés. Les drapeaux, très agrandis. Les galaxies, reconstituées par calcul. Les creux de la gravité, dessinés pour l’œil.
+
+## Sous le capot
+
+Code sous licence MIT ; images et données sous leurs propres licences, dans `CREDITS.md`.
+
 Tout l'explorateur est dans `site/`, sans serveur ni compilation. Il s'ouvre de trois façons :
 
 - **application Android** (`android/`), la bonne avec une télécommande : elle garde pour elle « retour », volume et lecture ;
 - **application Windows** (`pc/`), seule, à la souris, au clavier ou à la manette ;
 - **page web** installable (PWA), partout ailleurs, iPhone compris ; Chrome et Android y gardent leurs touches.
 
-**Télécharger** : l'application Windows est dans les [versions publiées](../../releases) ; extraire tout le zip, puis ouvrir
-`ExplorateurSpatial.exe`. Elle n'est pas signée : Windows peut le signaler.
-
-Code sous licence MIT (`LICENSE`) ; images et données sous leurs propres licences (`CREDITS.md`).
-
-## Application Android
+### Application Android
 
     powershell -File outils\construire.ps1 -Installer
 
@@ -21,7 +55,7 @@ en USB ou connecté en débogage sans fil ; avec plusieurs appareils, ajouter `-
 des cartes moyennes et va chercher la haute définition à la demande (NASA, USGS, IGN, Terrain Tiles), voir plus bas. La position approximative, facultative, sert à la balise « Vous
 êtes ici » ; elle n'est pas enregistrée, mais y aller fait demander en ligne les photos de la région. « Ma position » amène aussi le casque relié au-dessus de ce lieu, par la liaison chiffrée.
 
-## Application Windows
+### Application Windows
 
     powershell -File outils\construire-pc.ps1
     powershell -File outils\zip-pc.ps1      # zip à transmettre, posé sur le bureau
@@ -41,7 +75,7 @@ casque ni tablette, et sans Internet pour ce qui est déjà sur l'ordinateur.
 
 Le clavier et la manette suivent le tableau « Commandes ». En cas de souci : `%LOCALAPPDATA%\ExplorateurSpatial\journal.txt`.
 
-## Haute définition à la demande
+### Haute définition à la demande
 
 **Missions sur la Lune et Mars** : « Aller à… » propose quinze sites (Apollo 11 à 17, rovers et sondes de Mars). On y voit les trajets, les
 drapeaux et la photo d'orbite. Une icône d'appareil photo ouvre la galerie : la toucher, ou la fixer en casque. Descente jusqu'à 2 km sur
@@ -52,7 +86,7 @@ l'appareil : Lune (jusqu'à 83 m par point, et son vrai relief), Mars, Mercure, 
 (55 m). Dans ⚙ → onglet « Téléchargements » : télécharger ou non en volant (par défaut, jamais par le réseau mobile), préparer un ensemble
 pour le hors-ligne, voir la place occupée, tout effacer. Sans réseau, on voit les cartes moyennes.
 
-## Page web : essayer
+### Page web : essayer
 
 Sur ce PC : `python outils/servir.py`, puis http://127.0.0.1:8123.
 
@@ -63,7 +97,7 @@ exige une adresse sûre : `localhost` en est une, une adresse IP du réseau loca
 
 Ouvrir ensuite http://localhost:8123 dans Chrome sur le téléphone. Pour un usage courant, publier `site/` en HTTPS.
 
-## Commandes
+### Commandes
 
 | | Écran | Casque | VR-PARK, dans l'application | Manette | Clavier |
 |---|---|---|---|---|---|
@@ -123,7 +157,7 @@ La télécommande s'appaire dans les réglages Bluetooth du téléphone. Réglag
 page reçoit, permet d'attribuer chaque bouton et de redresser le joystick. Dans l'application, C et D (volume) approchent
 et éloignent ; dans Chrome, elles changent aussi le volume.
 
-## Piloter le casque depuis une tablette Android
+### Piloter le casque depuis une tablette Android
 
 1. Installer la même version de l'application sur les deux appareils et les mettre sur le même Wi-Fi. Sans Wi-Fi :
    activer le partage de connexion du téléphone (bouton dans ⚙) et y connecter la tablette ; la liaison n'utilise pas de données mobiles.
@@ -134,7 +168,7 @@ et éloignent ; dans Chrome, elles changent aussi le volume.
 La tablette garde tous ses boutons, et le doigt y oriente le regard. Le casque suit le même vol et regarde librement ; le bouton du
 support y remet la vue droit devant. Si la liaison se coupe, le casque reprend la main après 4 secondes.
 
-## Terre
+### Terre
 
 - Photos : environ 610 m par point dans le monde entier, 136 m autour de 117 grandes villes, 54 m en France.
 - Relief en vraie géométrie partout, exagéré près de 5 fois de près et 8 fois de loin ; « Hauteur des montagnes » (⚙) va de 0 à 200 %.
@@ -143,7 +177,7 @@ support y remet la vue droit devant. Si la liaison se coupe, le casque reprend l
 - Près du sol, la Terre cesse de tourner et les nuages s'effacent. Leur densité se règle dans ⚙, comme le plein jour permanent.
 - Sans plein jour, « France » et « Ma position » l'activent d'eux-mêmes s'il fait nuit à l'arrivée.
 
-## Fidélité
+### Fidélité
 
 - Fidèle : tailles relatives des planètes, inclinaisons, cartes de surface (NASA), anneaux.
 - Orbites : durées d'année réelles entre planètes, accélérées ensemble ; cercles au lieu d'ellipses ; Lune ralentie.
@@ -157,7 +191,7 @@ support y remet la vue droit devant. Si la liaison se coupe, le casque reprend l
 - Simplifié : onze lunes de Jupiter et de Saturne, dessinées, grossies et rapprochées ; ordre et rythmes relatifs respectés.
 - Reconstitué par calcul : les galaxies (forme, bras, bulbe, poussières), qui ne sont pas des photos.
 
-## Entretien
+### Entretien
 
 - `node outils/verifier.mjs` : syntaxe des scripts et des shaders, sans navigateur.
 - `python outils/telecharger_france.py` (155 Mo, reprise possible) puis `python outils/preparer_france.py` : refont `site/textures/france/`.

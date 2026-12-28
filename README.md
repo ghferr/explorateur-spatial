@@ -4,7 +4,11 @@
 
 ![Saturne et ses anneaux, vus depuis le cockpit du vaisseau](captures/couverture.jpg)
 
-**[⬇ Télécharger pour Windows](../../releases/latest)** : extraire tout le zip, puis ouvrir `ExplorateurSpatial.exe`. L'application n'est pas signée, Windows peut donc afficher un avertissement. Pour Android et le navigateur, voir [Sous le capot](#sous-le-capot).
+**[▶ Essayer tout de suite dans le navigateur](https://ghferr.github.io/explorateur-spatial/)** : rien à installer, sur ordinateur, tablette ou téléphone, iPhone compris.
+
+**[⬇ Télécharger pour Windows](../../releases/latest)** : extraire tout le zip, puis ouvrir `ExplorateurSpatial.exe`. L'application n'est pas signée, Windows peut donc afficher un avertissement.
+
+L'application Android, nécessaire au mode duo « Tablette + Casque VR », est à construire soi-même : voir [Sous le capot](#sous-le-capot).
 
 ## Ce que vous allez découvrir
 

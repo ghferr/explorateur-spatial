@@ -9,7 +9,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>icone.ico</ApplicationIcon>
     <AssemblyTitle>Explorateur spatial</AssemblyTitle>
-    <Version>1.22.0</Version>
+    <Version>1.22.1</Version>
     <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
     <DebugType>none</DebugType>
     <NuGetAudit>false</NuGetAudit>

@@ -9,6 +9,8 @@ const AX = V().set(1, 0, 0), AY = V().set(0, 1, 0), AZ = V().set(0, 0, 1), QT = 
 const doux = (x) => x * x * x * (x * (6 * x - 15) + 10);
 
 const PALIERS = [20, 100, 300, 700, 2000, 10000]; // altitudes proposées, en km
+// De combien se tenir en arrière d'un lieu pour le voir en entier au bas de l'image ; tout en rayons de l'astre.
+export const recul = (alt, rayon) => Math.max(alt * 1.6, rayon && alt * 1.35 + rayon);
 const PALIERS_SITE = { lune: [10, 2], mars: [15, 4] }; // et au-dessus des sites de mission
 const PALIERS_FRANCE = [15, 8];                    // plus bas, au-dessus de la France seulement : rangs -1 et -2
 const HAUT_GEANTES = 50000;                       // de plus autour des géantes, où 10 000 km reste au ras des nuages
@@ -110,22 +112,23 @@ export class Navigation {
   // Altitude minimale d'un astre là où l'on se trouve.
   min(s) { return s.altMinEn?.(this.p) ?? s.altMin; }
 
-  // Un endroit précis d'un astre, vu en oblique depuis le sud. alt en rayons.
-  allerLieu(astre, lat, lon, alt) {
+  // Un endroit précis d'un astre, vu en oblique : depuis le sud, ou selon cadre = { cap, rayon } (Missions.cadrer). alt en rayons.
+  allerLieu(astre, lat, lon, alt, cadre) {
     if (this.mode === 'trajet' || this.saut) return;
-    if (this.monde !== 'systeme') { this.saut = { astre, monde: 'systeme', t: 0, fait: false, suite: () => this.allerLieu(astre, lat, lon, alt) }; return; }
+    if (this.monde !== 'systeme') { this.saut = { astre, monde: 'systeme', t: 0, fait: false, suite: () => this.allerLieu(astre, lat, lon, alt, cadre) }; return; }
     for (const s of this.astres) s.fige = s === astre; // l'endroit ne doit pas tourner pendant le trajet
     const nord = astre.versLieu(90, 0), avant = V().copy(this.p).sub(astre.centre), loin = avant.length() / astre.surface - 1;
     avant.normalize();
     this.astre = astre; this.but = null; this.alt = this.altVisee = alt;
     this.u.copy(astre.versLieu(lat, lon));
     this.caper(nord);
-    this.u.addScaledVector(this.t, -alt * 1.6 * this.partSurvol(alt)).normalize();
+    if (cadre?.cap) { nord.copy(this.t).multiplyScalar(Math.cos(cadre.cap)).addScaledVector(astre.versLieu(0, lon + 90), Math.sin(cadre.cap)); this.caper(nord); }
+    this.u.addScaledVector(this.t, -recul(alt, cadre?.rayon ?? 0) * this.partSurvol(alt)).normalize();
     this.caper(nord);
     this.partir(clamp(3.5 + Math.log2(1 + loin) * .7, 4, 8), this.cockpit ? 'pilotage' : 'orbite');
     const j = this.trajet, angle = avant.angleTo(this.u);
     if (loin < 4) j.mi.copy(avant).add(this.u).addScaledVector(this.t, .01).normalize().multiplyScalar(astre.surface * (1 + Math.max(loin, alt) * .6 + angle * .9)).add(astre.centre);
-    this.lieu = true; this.cible = { astre, lat, lon };
+    this.lieu = true; this.cible = { astre, lat, lon, cadre };
   }
 
   /* Une excursion : arriver à un beau point de vue, puis voler où l'on veut au manche, déjà en marche lente. Il n'y a ni orbite
@@ -255,7 +258,7 @@ export class Navigation {
     const l = this.cible;
     if (!l || !this.lieu || this.lieuDuo || (this.manuel && !this.cockpit) || this.mode === 'trajet' || (this.manuel ? this.plusProche() : this.astre) !== l.astre) return null;
     const vers = l.astre.versLieu(l.lat, l.lon), u = V().copy(this.p).sub(l.astre.centre), alt = u.length() / l.astre.surface - 1;
-    if (vers.angleTo(u.normalize()) > alt * 2.2 + .001 || vers.clone().sub(u).dot(V().set(0, 0, -1).applyQuaternion(this.q)) < 0) return null;
+    if (vers.angleTo(u.normalize()) > Math.max(alt * 2.2, recul(alt, l.cadre?.rayon ?? 0) * 1.2) + .001 || vers.clone().sub(u).dot(V().set(0, 0, -1).applyQuaternion(this.q)) < 0) return null;
     return l;
   }
   // Le site de mission survolé, ou celui qu'on vient de rejoindre et qu'on a devant soi.
@@ -275,7 +278,7 @@ export class Navigation {
     // En descendant, ou au-dessus d'un site de mission, l'endroit visé reste devant soi ; sinon on monte tout droit.
     if (but && (km / RAYON[but.astre.id] < this.astre.altitude(this.p) / this.astre.surface || (rang < 0 && this.site))) {
       const u = but.astre.versLieu(but.lat, but.lon);
-      this.allerLieu(but.astre, but.lat, but.lon, Math.max(km / RAYON[but.astre.id], but.astre.altMinEn(u.add(but.astre.centre))));
+      this.allerLieu(but.astre, but.lat, but.lon, Math.max(km / RAYON[but.astre.id], but.astre.altMinEn(u.add(but.astre.centre))), but.cadre);
       return;
     }
     if (this.lieuDuo) this.lieu = this.lieuDuo = false; // on quitte cette vue : la Terre peut de nouveau défiler

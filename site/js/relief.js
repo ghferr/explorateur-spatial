@@ -82,6 +82,7 @@ export class Relief {
       uCode: v(this.puissance, this.amplitude, this.base), uToile: { value: new THREE.Vector4(1, 1, 0, .01) },
       uGrille: { value: 0 }, uMorphe: { value: 0 }, uSous: { value: new THREE.Vector2() }, uNiveaux: { value: Array.from({ length: NIVEAUX }, () => new THREE.Vector4()) },
     };
+    this.pret = new Promise((r) => { this.annoncer = r; }); this.attendu = null; // altitudes téléchargées ; site rejoint avant elles
     this.sites = []; this.decal = 0; // sites de mission ; décalage du globe, en rayons
     this.axe = null; this.toile = toile(); this.quadrille = null; // géométries de loin et de près
     this.lire();
@@ -90,7 +91,10 @@ export class Relief {
   // Demande une fois le relief qui n'est pas embarqué. Rend sa texture, ou rien si le réseau manque.
   async demander(textures) {
     const t = await textures.depuis(await hd.lire(`${this.id}_relief`));
-    this.points = await this.lireGrille(await hd.lire(`${this.id}_hauteur`));
+    const points = await this.lireGrille(await hd.lire(`${this.id}_hauteur`));
+    // Les hauteurs du site attendu d'abord : sans elles, l'altitude minimale est celle du reste de l'astre, et le vaisseau serait repoussé.
+    if (points && this.attendu) await this.relever(this.attendu, true);
+    this.points = points; this.annoncer();
     return t;
   }
   async lire() {
@@ -115,8 +119,9 @@ export class Relief {
     for (const s of this.sites) { const e = ecartDegres(lat, lon, s); if (e < d) { d = e; site = s; } }
     return { site, d, part: !site || (this.points && !site.hauteurs) ? 0 : 1 - smoothstep(d, PLEIN, FIN) };
   }
-  async relever(site) {
-    if (!this.points || site.hauteurs) return;
+  async relever(site, avance = false) {
+    if (site.hauteurs) return;
+    if (!this.points && !avance) { this.attendu = site; return; }
     return site.lecture ??= (async () => {
       const b = this.demande ? await hd.lire(`${this.id}_relief`) : await fetch(`textures/4k/${this.id}_relief.jpg`).then((r) => r.blob());
       const h = FENETRE * 2, l = Math.ceil(FENETRE / Math.cos(site.lat * Math.PI / 180)) * 2;

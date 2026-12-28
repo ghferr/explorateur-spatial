@@ -5,6 +5,7 @@ import { TRACE_F, TRACE_V } from './glsl.js';
 import { auSol, ecriteau } from './reperes.js';
 import { ecartDegres } from './relief.js';
 import { hd } from './hd.js';
+import { recul } from './navigation.js';
 
 const { smoothstep } = THREE.MathUtils, rad = Math.PI / 180;
 const oeil = new THREE.Vector3(), centre = new THREE.Vector3(), M = new THREE.Matrix4(), v4 = new THREE.Vector4();
@@ -58,6 +59,31 @@ export class Missions {
   // relais : l'application sait aller chercher les photos d'Apollo ; un simple navigateur ne peut que les montrer.
   cles(relais) { return this.sites.flatMap((s) => [...(s.image ? [this.cleVue(s)] : []), ...s.photos.filter((p) => relais || (p.id.startsWith('PIA') && !p.v)).map((p) => `photo/${p.id}`)]); }
   cleVue(s) { return `site/${s.id}_${this.version}`; }
+
+  /* Comment arriver sur un site : le milieu du trajet, son rayon, et le cap d'où aucune montagne ne le cache (0 : vers le nord,
+     gardé s'il convient). alt et rayon en rayons de l'astre. */
+  cadrer(s, alt, mini) {
+    const g = s.corps.relief, points = [[s.lat, s.lon]];
+    for (const { lignes } of s.traces) for (const l of lignes) {
+      let x = 0, y = 0;
+      for (let k = 0; k < l.length; k += 2) { x += l[k]; y += l[k + 1]; points.push([y / 1e5, x / 1e5]); }
+    }
+    const milieu = (n) => (Math.min(...points.map((p) => p[n])) + Math.max(...points.map((p) => p[n]))) / 2;
+    const lat = milieu(0), lon = milieu(1), c = Math.cos(lat * rad), rayon = Math.max(...points.map((p) => ecartDegres(...p, { lat, lon }))) * rad;
+    const v = { lat, lon, alt: Math.max(alt, rayon * .55), cap: 0, rayon };
+    if (!s.hauteurs) return v;
+    const h = (a, b, lieu) => (g.hauteur(a, b, lieu) + g.decal - s.sol) * g.exageration(0), loin = recul(v.alt, rayon) / rad;
+    const cibles = points.filter((_, k) => k % Math.ceil(points.length / 14) === 0).map(([a, b]) => [a, b, h(a, b, true)]);
+    let mieux = Infinity;
+    for (let k = 0; k < 24; k++) {
+      const cap = k * 15 * rad, a = lat - Math.cos(cap) * loin, b = lon - Math.sin(cap) * loin / c, haut = Math.max(v.alt, h(a, b) + mini);
+      let cout = (haut / v.alt - 1) * 2 + (1 - Math.cos(cap)) * .1, cache = 0;
+      for (const [x, y, z] of cibles) for (let t = .1; t < .95; t += .1) cache += Math.max(0, h(a + (x - a) * t, b + (y - b) * t, true) - haut - (z - haut) * t);
+      cout += cache / v.alt / cibles.length * 4;
+      if (cout < mieux - 1e-6) { mieux = cout; v.cap = cap; }
+    }
+    return v;
+  }
 
   // Trajets d'un site : un rectangle par segment, placé par TRACE_V.
   tracer(s) {

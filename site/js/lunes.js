@@ -67,7 +67,8 @@ export class Lunes {
     }
   }
 
-  maj(oeil, noms) {
+  // proche : l'astre survolé, dont le sol cache ce qui est sous l'horizon.
+  maj(oeil, noms, proche) {
     const { astre } = this, d = p.copy(oeil).sub(astre.centre).length() / astre.r, vue = THREE.MathUtils.smoothstep(26 - d, 0, 8);
     this.objet.visible = d < 60;
     this.traits.opacity = noms ? .2 * vue : 0;
@@ -80,9 +81,10 @@ export class Lunes {
       l.u.uOmbre.value = long < 0 ? THREE.MathUtils.smoothstep(ecart, .96, 1.04) : 1;
       if (!noms || !vue) { if (l.s) l.s.visible = false; continue; }
       if (!l.s) { l.s = this.nommer(l.nom); l.plan.add(l.s); }
-      // Le nom s'efface quand la planète passe devant.
-      const vers = v.copy(p).sub(oeil), dist = vers.length(), k = vers.divideScalar(dist).dot(p.copy(astre.centre).sub(oeil)), libre = k < 0 || dist < k || p.addScaledVector(v, -k).length() > astre.r;
-      l.s.visible = libre;
+      // Le nom s'efface quand la planète, ou l'astre survolé, passe devant.
+      const dist = v.copy(p).sub(oeil).length(); v.divideScalar(dist);
+      const cache = (s) => { const k = v.dot(p.copy(s.centre).sub(oeil)); return k > 0 && dist > k && p.addScaledVector(v, -k).length() < s.r; };
+      l.s.visible = !cache(astre) && !(proche && proche !== astre && cache(proche));
       l.s.position.copy(l.m.position);
       l.s.material.opacity = vue * .95;
       l.s.scale.set(dist * .2 / astre.r, dist * .05 / astre.r, 1);

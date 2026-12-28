@@ -10,8 +10,8 @@ android {
         applicationId = "fr.clartesolutions.explorateurspatial"
         minSdk = 29
         targetSdk = 36
-        versionCode = 29
-        versionName = "1.22.0"
+        versionCode = 30
+        versionName = "1.22.1"
     }
     // L'explorateur lui-même : site/ est embarqué tel quel, sans copie.
     sourceSets["main"].assets.directories.add("../../site")

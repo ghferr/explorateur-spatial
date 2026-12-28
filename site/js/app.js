@@ -184,15 +184,19 @@ function basculerJour() {
 // Au-dessus d'un site de mission ; ses hauteurs d'abord, pour savoir jusqu'où descendre.
 async function allerSite(s) {
   if (!s || refuser() || nav.mode === 'trajet' || nav.saut) return;
-  await Promise.race([s.corps.relief.relever(s), new Promise((r) => setTimeout(r, 4000))]);
-  allerSol(s.lat, s.lon, ALT_SITE * 1.5, s.corps);
+  const { relief } = s.corps;
+  if (relief.demande && !relief.points) { s.corps.relever(0, 0); if (!vr) avis('Relief de la Lune en préparation…'); } // déjà gardé : un instant ; sinon on part sans l'attendre davantage
+  await Promise.race([Promise.all([relief.relever(s), relief.demande && relief.pret]), new Promise((r) => setTimeout(r, 4000))]);
+  if (refuser() || nav.mode === 'trajet' || nav.saut) return;
+  const v = missions.cadrer(s, ALT_SITE * 1.5, ALT_SITE);
+  allerSol(v.lat, v.lon, v.alt, s.corps, v);
 }
-function allerSol(lat, lon, alt, a = terre) {
+function allerSol(lat, lon, alt, a = terre, cadre) {
   if (nav.mode === 'trajet' || nav.saut) return;
   // Rien à voir de nuit : on passe en plein jour.
   if (!reglages.jour && a.versLieu(lat, lon).dot(a.versSoleil) < .2) { basculerJour(); if (!vr) avis('Il fait nuit là-bas : plein jour activé.'); }
   if (nav.monde === 'systeme') recaler();
-  nav.allerLieu(a, lat, lon, Math.max(alt, a.altMinEn(a.versLieu(lat, lon).multiplyScalar(2 * a.surface).add(a.centre))));
+  nav.allerLieu(a, lat, lon, Math.max(alt, a.altMinEn(a.versLieu(lat, lon).multiplyScalar(2 * a.surface).add(a.centre))), cadre);
 }
 // Position réelle, approximative, demandée au téléphone et gardée en mémoire vive seulement : ni enregistrée, ni envoyée.
 function demanderPosition(insister) {
@@ -830,7 +834,7 @@ function image(maintenant) {
     for (const s of systeme) s.animer(dt, temps, p, regard, s === nav.astre || s.altitude(p) < s.r * 3, s === proche && !fonce ? permise : Math.min(permise, Math.max(1, s === proche ? s.rangActuel : 0)));
     for (const r of reperes) r.maj(p, reglages.lieux, dt, regard);
     missions.maj(p, reglages.missions, dt);
-    for (const l of lunes) l.maj(p, reglages.noms);
+    for (const l of lunes) l.maj(p, reglages.noms, proche);
     ceinture.maj(p, temps, rendu.pixels ?? 1); glaces.maj(p, temps);
     gravite.maj(p, proche, reglages.gravite, dt);
     orbites.montrer(reglages.noms, proche.altitude(p) / proche.surface);

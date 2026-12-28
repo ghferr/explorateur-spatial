@@ -1,4 +1,5 @@
-// Hors ligne. Textures et moteur : le cache d'abord (ils ne changent qu'avec VERSION). Le reste : le réseau d'abord.
+// Hors ligne. On n'efface que ses propres anciennes versions : l'adresse publique est partagée avec d'autres sites.
+// Textures et moteur : le cache d'abord (ils ne changent qu'avec VERSION). Le reste : le réseau d'abord.
 const VERSION = 'v18';
 const BASE = ['./', 'style.css', 'manifest.webmanifest', 'icone-192.png', 'textures/anneaux.png', 'textures/france/ensemble.jpg', 'textures/france/relief.jpg', 'textures/france/communes.json', 'textures/france/departements.json', 'textures/france/hauteur.png', 'textures/monde/lieux.json', 'textures/monde/hauteur.png', 'textures/monde/courbe.json', 'textures/mars_hauteur.png', 'textures/missions.json',
   'vendor/three.module.js', 'vendor/three.core.js',
@@ -7,7 +8,7 @@ const BASE = ['./', 'style.css', 'manifest.webmanifest', 'icone-192.png', 'textu
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
-  .then((l) => Promise.all(l.filter((n) => n !== VERSION && n !== 'photos-ign' && n !== 'haute-definition').map((n) => caches.delete(n)))).then(() => self.clients.claim())));
+  .then((l) => Promise.all(l.filter((n) => /^v\d+$/.test(n) && n !== VERSION && n !== 'photos-ign' && n !== 'haute-definition').map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
